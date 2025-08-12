@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能倒计时工具</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>智能倒计时工具</h1>
+            <p>精确计算时间差，支持多种显示模式</p>
+        </header>
+
+        <div class="input-section">
+            <div class="input-group">
+                <label for="target-date">目标日期</label>
+                <input type="datetime-local" id="target-date">
+            </div>
+            
+            <div class="quick-options">
+                <button class="quick-btn" data-hours="1">1小时后</button>
+                <button class="quick-btn" data-hours="24">1天后</button>
+                <button class="quick-btn" data-hours="168">1周后</button>
+                <button class="quick-btn" data-hours="720">1月后</button>
+                <button class="quick-btn" data-hours="8760">1年后</button>
+            </div>
+        </div>
+
+        <div class="display-controls">
+            <div class="control-group">
+                <label>显示模式</label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="display-mode" value="mixed" checked>
+                        <span>混合显示</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="display-mode" value="seconds">
+                        <span>总秒数</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="display-mode" value="minutes">
+                        <span>总分钟数</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="display-mode" value="hours">
+                        <span>总小时数</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="display-mode" value="days">
+                        <span>总天数</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="display-mode" value="years">
+                        <span>总年数</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="result-section">
+            <div class="status-indicator">
+                <div class="status-dot" id="status-dot"></div>
+                <span id="status-text">请选择目标时间</span>
+            </div>
+            
+            <div class="countdown-display" id="countdown-display">
+                <div class="time-block">
+                    <span class="time-value" id="years">0</span>
+                    <span class="time-label">年</span>
+                </div>
+                <div class="time-block">
+                    <span class="time-value" id="months">0</span>
+                    <span class="time-label">月</span>
+                </div>
+                <div class="time-block">
+                    <span class="time-value" id="days">0</span>
+                    <span class="time-label">天</span>
+                </div>
+                <div class="time-block">
+                    <span class="time-value" id="hours">0</span>
+                    <span class="time-label">时</span>
+                </div>
+                <div class="time-block">
+                    <span class="time-value" id="minutes">0</span>
+                    <span class="time-label">分</span>
+                </div>
+                <div class="time-block">
+                    <span class="time-value" id="seconds">0</span>
+                    <span class="time-label">秒</span>
+                </div>
+            </div>
+
+            <div class="simple-display" id="simple-display" style="display: none;">
+                <div class="simple-value" id="simple-value">0</div>
+                <div class="simple-unit" id="simple-unit">秒</div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            
+            <div class="additional-info">
+                <div class="info-item">
+                    <span class="info-label">当前时间:</span>
+                    <span class="info-value" id="current-time"></span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">目标时间:</span>
+                    <span class="info-value" id="target-time-display">未设置</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">总时间差:</span>
+                    <span class="info-value" id="total-duration">0秒</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button id="reset-btn" class="action-btn secondary">重置</button>
+            <button id="share-btn" class="action-btn primary">分享</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2024 智能倒计时工具 - 精确到秒的时间计算</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
